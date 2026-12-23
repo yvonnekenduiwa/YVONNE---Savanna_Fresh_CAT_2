@@ -1,0 +1,236 @@
+# Data-quality rules for the analytical warehouse.
+# Executed after every build. CRITICAL failures fail the build; other severities
+# are recorded in dq_test_results. Rule types are implemented in app/analytics/dq.py.
+
+rules:
+  # ---- Bronze: faithful copies of the operational tables ----
+  - id: DQ-001
+    model: brz_raw_events
+    type: not_null
+    column: event_id
+    severity: CRITICAL
+  - id: DQ-002
+    model: brz_raw_events
+    type: unique
+    columns: [event_id]
+    severity: CRITICAL
+  - id: DQ-003
+    model: brz_raw_events
+    type: not_null
+    column: event_time
+    severity: CRITICAL
+  - id: DQ-004
+    model: brz_raw_events
+    type: range
+    column: temperature_celsius
+    min: -40
+    max: 60
+    severity: HIGH
+  - id: DQ-005
+    model: brz_late_events
+    type: unique
+    columns: [event_id, window_start]
+    severity: HIGH
+  - id: DQ-006
+    model: brz_duplicate_events
+    type: unique
+    columns: [event_id, seen_at]
+    severity: HIGH
+  - id: DQ-007
+    model: brz_window_aggregates
+    type: unique
+    columns: [window_id]
+    severity: CRITICAL
+  - id: DQ-008
+    model: brz_window_aggregates
+    type: not_null
+    column: window_start
+    severity: HIGH
+
+  # ---- Silver: conformed data ----
+  - id: DQ-010
+    model: stg_events
+    type: unique
+    columns: [event_id]
+    severity: CRITICAL
+  - id: DQ-011
+    model: stg_events
+    type: not_null
+    column: event_date
+    severity: CRITICAL
+  - id: DQ-012
+    model: stg_events
+    type: accepted_values
+    column: is_late
+    values: [0, 1]
+    severity: HIGH
+  - id: DQ-013
+    model: stg_events
+    type: freshness
+    column: event_time
+    reference_model: brz_raw_events
+    reference_column: event_time
+    max_lag_minutes: 0
+    severity: HIGH
+  - id: DQ-014
+    model: stg_incident_states
+    type: accepted_values
+    column: status
+    values: [OPEN, CONFIRMED, RESOLVED]
+    severity: HIGH
+  - id: DQ-015
+    model: stg_notifications
+    type: not_null
+    column: notification_id
+    severity: HIGH
+  - id: DQ-016
+    model: stg_commercial_sales
+    type: not_null
+    column: sale_date
+    severity: CRITICAL
+  - id: DQ-017
+    model: brz_alert_acknowledgements
+    type: unique
+    columns: [incident_id]
+    severity: HIGH
+  - id: DQ-018
+    model: stg_acknowledgements
+    type: not_null
+    column: incident_id
+    severity: HIGH
+
+  # ---- Gold: dimensions ----
+  - id: DQ-020
+    model: dim_date
+    type: unique
+    columns: [date_key]
+    severity: CRITICAL
+  - id: DQ-021
+    model: dim_date
+    type: row_count
+    min: 1461
+    max: 1461
+    severity: HIGH
+  - id: DQ-022
+    model: dim_storage_room
+    type: scd2_one_current
+    key: storage_room_id
+    severity: CRITICAL
+  - id: DQ-023
+    model: dim_storage_room
+    type: scd2_no_overlap
+    key: storage_room_id
+    severity: CRITICAL
+  - id: DQ-024
+    model: dim_sensor
+    type: scd2_one_current
+    key: sensor_id
+    severity: CRITICAL
+  - id: DQ-025
+    model: dim_supplier
+    type: scd2_one_current
+    key: supplier_id
+    severity: CRITICAL
+  - id: DQ-026
+    model: dim_supplier
+    type: scd2_no_overlap
+    key: supplier_id
+    severity: CRITICAL
+  - id: DQ-027
+    model: dim_supplier
+    type: row_count
+    min: 6
+    severity: HIGH
+
+  # ---- Gold: facts ----
+  - id: DQ-030
+    model: fact_temperature_event
+    type: unique
+    columns: [event_id]
+    severity: CRITICAL
+  - id: DQ-031
+    model: fact_temperature_event
+    type: not_null
+    column: storage_room_key
+    severity: CRITICAL
+  - id: DQ-032
+    model: fact_temperature_event
+    type: not_null
+    column: sensor_key
+    severity: CRITICAL
+  - id: DQ-033
+    model: fact_temperature_event
+    type: not_null
+    column: date_key
+    severity: CRITICAL
+  - id: DQ-034
+    model: fact_temperature_event
+    type: referential_integrity
+    column: storage_room_key
+    parent: dim_storage_room
+    parent_column: storage_room_key
+    severity: CRITICAL
+  - id: DQ-035
+    model: fact_temperature_event
+    type: accepted_values
+    column: in_target_range
+    values: [0, 1]
+    severity: HIGH
+  - id: DQ-036
+    model: fact_incident
+    type: unique
+    columns: [incident_id]
+    severity: CRITICAL
+  - id: DQ-037
+    model: fact_notification
+    type: unique
+    columns: [notification_id]
+    severity: CRITICAL
+  - id: DQ-038
+    model: fact_latency
+    type: unique
+    columns: [event_id]
+    severity: HIGH
+  - id: DQ-039
+    model: fact_latency
+    type: range
+    column: e2e_latency_ms
+    min: 0
+    severity: MEDIUM
+  - id: DQ-052
+    model: fact_latency
+    type: range
+    column: pipeline_latency_ms
+    min: 0
+    severity: MEDIUM
+  - id: DQ-040
+    model: fact_commercial_sales
+    type: unique
+    columns: [sale_date, branch_id, product_id]
+    severity: CRITICAL
+  - id: DQ-041
+    model: fact_commercial_sales
+    type: not_null
+    column: supplier_key
+    severity: HIGH
+  - id: DQ-042
+    model: fact_incident
+    type: accepted_values
+    column: is_acknowledged
+    values: [0, 1]
+    severity: HIGH
+
+  # ---- Gold: marts ----
+  - id: DQ-050
+    model: mart_room_health_daily
+    type: range
+    column: compliance_pct
+    min: 0
+    max: 100
+    severity: HIGH
+  - id: DQ-051
+    model: mart_excursion_exposure
+    type: range
+    column: excursion_minutes
+    min: 0
+    severity: HIGH

@@ -1,0 +1,9 @@
+# 16. Conclusion
+
+The capstone started from a working real-time cold-chain system and turned it into a governed BI product. The operational streaming path - the system's genuine advanced element - was preserved and re-verified: fresh latency (p50 1,448 ms / p95 1,487 ms) and a full consumer failure/recovery cycle (60/60 events, zero duplicates) were measured during the capstone, not quoted from earlier reports.
+
+Around it, the project added what the course requires and the original system lacked: an ELT analytical warehouse with a star schema and SCD2 dimensions (including the Supplier dimension named in the Assignment 1 brief), a semantic layer with a KPI dictionary that resolves the Gross Profit conflict by defining both metrics and testing the bridge between them, the mandatory governance and ethics annex backed by working controls, and a business-value package with a reproducible ROI model, sensitivity and Monte Carlo analysis, and an ADKAR plan.
+
+The results are deliberately honest. The system passes 116 tests with 41 of 41 data-quality rules green. The fairness assessment found a genuine disparity and reported it. The ROI base case is negative at the synthetic spoilage baseline; the model identifies the 1.61% break-even and recommends measuring the real baseline before committing. The governance annex distinguishes what is implemented from what is proposed. Deferred work (Power BI, predictive analytics) is recorded with its decision reference and does not affect any mandatory requirement.
+
+The BI maturity assessment scored the starting system 2.2 of 5 - strong timeliness, weak metric consistency, governance and culture. The work described in this report addresses precisely those weak dimensions. Remaining owner actions are the lecturer questions, the repository publication review, the demo video, peer review, submission and the defence.

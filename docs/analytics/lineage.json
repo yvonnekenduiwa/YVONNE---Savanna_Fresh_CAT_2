@@ -1,0 +1,321 @@
+{
+  "generated_from": "app/analytics/models",
+  "nodes": [
+    {
+      "name": "brz_branches",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Branch reference data.",
+      "upstream": []
+    },
+    {
+      "name": "brz_consumer_offsets",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Offsets committed by the stream processor, used for advisory checks only.",
+      "upstream": []
+    },
+    {
+      "name": "brz_duplicate_events",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Duplicate deliveries of an event_id already accepted; never counted twice.",
+      "upstream": []
+    },
+    {
+      "name": "brz_incidents",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Temperature-breach incident episodes (OPEN, CONFIRMED, RESOLVED).",
+      "upstream": []
+    },
+    {
+      "name": "brz_late_events",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Events that arrived after their window was emitted - a subset of accepted events.",
+      "upstream": []
+    },
+    {
+      "name": "brz_latency_measurements",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "End-to-end and pipeline latency samples, one per processed event.",
+      "upstream": []
+    },
+    {
+      "name": "brz_notifications",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "SMS notification attempts, retries numbered, with honest delivery status.",
+      "upstream": []
+    },
+    {
+      "name": "brz_raw_events",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Raw sensor events exactly as accepted by the operational pipeline (deduplicated by event_id).",
+      "upstream": []
+    },
+    {
+      "name": "brz_rejected_events",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Events that failed validation, with the reason and the raw payload.",
+      "upstream": []
+    },
+    {
+      "name": "brz_sensors",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Sensor reference data (current configuration).",
+      "upstream": []
+    },
+    {
+      "name": "brz_storage_rooms",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Storage-room reference data (current configuration).",
+      "upstream": []
+    },
+    {
+      "name": "brz_window_aggregates",
+      "layer": "bronze",
+      "materialization": "rebuild",
+      "description": "Five-minute event-time tumbling-window aggregates emitted by the stream processor.",
+      "upstream": []
+    },
+    {
+      "name": "dim_date",
+      "layer": "gold",
+      "materialization": "rebuild",
+      "description": "Static calendar dimension covering 2024-01-01 to 2027-12-31 (all demo data).",
+      "upstream": []
+    },
+    {
+      "name": "dim_rule",
+      "layer": "gold",
+      "materialization": "rebuild",
+      "description": "Business-alert rule versions recorded at each build (threshold, sustain period, window, lateness), with the current version flagged.",
+      "upstream": []
+    },
+    {
+      "name": "stg_commercial_sales",
+      "layer": "silver",
+      "materialization": "upsert",
+      "description": "SYNTHETIC daily sales with the two formal Gross Profit definitions. Logistics cost is allocated monthly/30 per day - an explicit assumption, not an actual daily figure.",
+      "upstream": []
+    },
+    {
+      "name": "stg_products",
+      "layer": "silver",
+      "materialization": "upsert",
+      "description": "Product master from the SYNTHETIC reference data.",
+      "upstream": []
+    },
+    {
+      "name": "stg_suppliers",
+      "layer": "silver",
+      "materialization": "rebuild",
+      "description": "Supplier versions from the SYNTHETIC reference data, oldest first (feeds SCD2).",
+      "upstream": []
+    },
+    {
+      "name": "dim_branch",
+      "layer": "gold",
+      "materialization": "upsert",
+      "description": "Branch dimension with a deterministic surrogate key (row_number over branch_id).",
+      "upstream": [
+        "brz_branches"
+      ]
+    },
+    {
+      "name": "dim_product",
+      "layer": "gold",
+      "materialization": "upsert",
+      "description": "Product dimension from the SYNTHETIC reference data.",
+      "upstream": [
+        "stg_products"
+      ]
+    },
+    {
+      "name": "dim_sensor",
+      "layer": "gold",
+      "materialization": "scd2",
+      "description": "Sensor dimension with SCD2 history (room assignment and sensor type).",
+      "upstream": [
+        "brz_sensors"
+      ]
+    },
+    {
+      "name": "dim_storage_room",
+      "layer": "gold",
+      "materialization": "scd2",
+      "description": "Storage-room dimension with SCD2 history (target range, capacity, name, branch).",
+      "upstream": [
+        "brz_storage_rooms"
+      ]
+    },
+    {
+      "name": "dim_supplier",
+      "layer": "gold",
+      "materialization": "scd2",
+      "description": "Farmer/supplier dimension with SCD2 history - the dimension explicitly named in the Assignment 1 brief. Source data is SYNTHETIC.",
+      "upstream": [
+        "stg_suppliers"
+      ]
+    },
+    {
+      "name": "stg_events",
+      "layer": "silver",
+      "materialization": "upsert",
+      "description": "Conformed sensor events with room context and a late-arrival flag.",
+      "upstream": [
+        "brz_branches",
+        "brz_late_events",
+        "brz_raw_events",
+        "brz_storage_rooms"
+      ]
+    },
+    {
+      "name": "stg_incident_states",
+      "layer": "silver",
+      "materialization": "upsert",
+      "description": "Incident episodes with derived duration and state flags.",
+      "upstream": [
+        "brz_incidents"
+      ]
+    },
+    {
+      "name": "stg_latency",
+      "layer": "silver",
+      "materialization": "upsert",
+      "description": "Latency samples with an observation flag for the dashboard-measured end-to-end path.",
+      "upstream": [
+        "brz_latency_measurements"
+      ]
+    },
+    {
+      "name": "stg_notifications",
+      "layer": "silver",
+      "materialization": "upsert",
+      "description": "Notification attempts with the recipient masked - a governance control, never the full phone number.",
+      "upstream": [
+        "brz_notifications"
+      ]
+    },
+    {
+      "name": "stg_windows",
+      "layer": "silver",
+      "materialization": "upsert",
+      "description": "Emitted window aggregates with room and branch context.",
+      "upstream": [
+        "brz_storage_rooms",
+        "brz_window_aggregates"
+      ]
+    },
+    {
+      "name": "fact_commercial_sales",
+      "layer": "gold",
+      "materialization": "upsert",
+      "description": "SYNTHETIC daily sales fact with product, branch and point-in-time supplier keys, carrying both Gross Profit definitions.",
+      "upstream": [
+        "dim_branch",
+        "dim_date",
+        "dim_product",
+        "dim_supplier",
+        "stg_commercial_sales"
+      ]
+    },
+    {
+      "name": "fact_incident",
+      "layer": "gold",
+      "materialization": "upsert",
+      "description": "Incident episodes at incident grain with point-in-time dimension keys.",
+      "upstream": [
+        "dim_date",
+        "dim_sensor",
+        "dim_storage_room",
+        "stg_incident_states"
+      ]
+    },
+    {
+      "name": "fact_latency",
+      "layer": "gold",
+      "materialization": "upsert",
+      "description": "Latency samples at event grain (pipeline and end-to-end measures).",
+      "upstream": [
+        "dim_date",
+        "stg_latency"
+      ]
+    },
+    {
+      "name": "fact_notification",
+      "layer": "gold",
+      "materialization": "upsert",
+      "description": "Notification attempts at attempt grain, with the recipient masked.",
+      "upstream": [
+        "dim_date",
+        "stg_notifications"
+      ]
+    },
+    {
+      "name": "fact_temperature_event",
+      "layer": "gold",
+      "materialization": "upsert",
+      "description": "Temperature events at event grain with point-in-time dimension keys and target-range evaluation from the SCD2 room version.",
+      "upstream": [
+        "dim_branch",
+        "dim_date",
+        "dim_sensor",
+        "dim_storage_room",
+        "stg_events"
+      ]
+    },
+    {
+      "name": "fact_window_aggregate",
+      "layer": "gold",
+      "materialization": "upsert",
+      "description": "Window aggregates at sensor-window grain with point-in-time dimension keys.",
+      "upstream": [
+        "dim_branch",
+        "dim_date",
+        "dim_sensor",
+        "dim_storage_room",
+        "stg_windows"
+      ]
+    },
+    {
+      "name": "mart_alert_performance",
+      "layer": "gold",
+      "materialization": "rebuild",
+      "description": "Daily alert performance from incidents and notifications. Alert precision is an approximation (confirmed incidents / delivered alert attempts on the same day); MTTA is added in P5 when acknowledgement is captured.",
+      "upstream": [
+        "dim_date",
+        "fact_incident",
+        "fact_notification"
+      ]
+    },
+    {
+      "name": "mart_excursion_exposure",
+      "layer": "gold",
+      "materialization": "rebuild",
+      "description": "Room-day excursion exposure in degree-minutes outside the target range, time-weighted like mart_room_health_daily. The KES conversion of a degree-minute is an explicit assumption in the ROI model, not a measured value.",
+      "upstream": [
+        "dim_storage_room",
+        "fact_temperature_event"
+      ]
+    },
+    {
+      "name": "mart_room_health_daily",
+      "layer": "gold",
+      "materialization": "rebuild",
+      "description": "Room-day health with time-weighted in-range minutes. Each reading is weighted by the gap to the next reading per sensor, capped at 15 minutes (last reading 5 minutes) - an approximation, documented in DATA_MODEL.md.",
+      "upstream": [
+        "dim_date",
+        "dim_storage_room",
+        "fact_temperature_event"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "definition": "Rate = confirmed incidents per 1,000 monitored room-minutes",
+  "method": "Zero-rate groups with exposure are included; groups without exposure are excluded and counted",
+  "by_room": {
+    "groups": [
+      {
+        "group": "Chilled Produce Room A",
+        "incidents": 0,
+        "monitored_minutes": 1158.37,
+        "incidents_per_1000_minutes": 0.0
+      },
+      {
+        "group": "Cold Room M-118",
+        "incidents": 38,
+        "monitored_minutes": 587.53,
+        "incidents_per_1000_minutes": 64.67754838050823
+      },
+      {
+        "group": "Dairy & Eggs Room",
+        "incidents": 53,
+        "monitored_minutes": 573.73,
+        "incidents_per_1000_minutes": 92.37794781517438
+      },
+      {
+        "group": "Seafood Chiller",
+        "incidents": 82,
+        "monitored_minutes": 1167.38,
+        "incidents_per_1000_minutes": 70.24276585173637
+      }
+    ],
+    "indices": {
+      "groups_included": 4,
+      "groups_excluded_no_exposure": 0,
+      "excluded_groups": [],
+      "min_rate": 0.0,
+      "max_rate": 92.3779,
+      "median_rate": 67.4602,
+      "four_fifths_benefit_direction": 0.0,
+      "four_fifths_nonzero_groups_only": 0.7001,
+      "burden_ratio_max_over_median": 1.3694,
+      "groups_above_125pct_median": [
+        "Dairy & Eggs Room"
+      ],
+      "direction_note": "Alerts are a burden, not a benefit: the four-fifths ratio in benefit direction is reported for completeness but is not by itself evidence of unfairness. The burden ratio identifies groups carrying disproportionate alert load."
+    }
+  },
+  "by_branch": {
+    "groups": [
+      {
+        "group": "BR-MSA",
+        "incidents": 82,
+        "monitored_minutes": 1167.38,
+        "incidents_per_1000_minutes": 70.24276585173637
+      },
+      {
+        "group": "BR-NBO",
+        "incidents": 53,
+        "monitored_minutes": 1732.1,
+        "incidents_per_1000_minutes": 30.59869522544888
+      },
+      {
+        "group": "BR-NKR",
+        "incidents": 38,
+        "monitored_minutes": 587.53,
+        "incidents_per_1000_minutes": 64.67754838050823
+      }
+    ],
+    "indices": {
+      "groups_included": 3,
+      "groups_excluded_no_exposure": 0,
+      "excluded_groups": [],
+      "min_rate": 30.5987,
+      "max_rate": 70.2428,
+      "median_rate": 64.6775,
+      "four_fifths_benefit_direction": 0.4356,
+      "four_fifths_nonzero_groups_only": 0.4356,
+      "burden_ratio_max_over_median": 1.086,
+      "groups_above_125pct_median": [],
+      "direction_note": "Alerts are a burden, not a benefit: the four-fifths ratio in benefit direction is reported for completeness but is not by itself evidence of unfairness. The burden ratio identifies groups carrying disproportionate alert load."
+    }
+  },
+  "note": "Four-fifths is a heuristic, not a legal standard; a group here is a room or branch, not a person."
+}

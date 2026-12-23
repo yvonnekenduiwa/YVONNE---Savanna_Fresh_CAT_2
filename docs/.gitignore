@@ -1,0 +1,22 @@
+# Secrets - never commit
+.env
+Africa's _Talking-Sandbox._api_details.txt
+*.pem
+*.key
+
+# Local runtime state
+.venv/
+data/
+logs/
+*.db
+*.db-wal
+*.db-shm
+
+# Broker distribution (downloaded by scripts/setup.ps1)
+vendor/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/

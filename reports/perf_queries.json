@@ -1,0 +1,55 @@
+{
+  "overview": {
+    "median_ms": 0.95,
+    "min_ms": 0.82,
+    "max_ms": 2.91
+  },
+  "current_room_temperatures": {
+    "median_ms": 2.05,
+    "min_ms": 1.95,
+    "max_ms": 8.02
+  },
+  "storage_rooms_overview": {
+    "median_ms": 2.24,
+    "min_ms": 2.06,
+    "max_ms": 5.56
+  },
+  "sensors_overview": {
+    "median_ms": 2.56,
+    "min_ms": 2.39,
+    "max_ms": 3.76
+  },
+  "temperature_stats": {
+    "median_ms": 0.75,
+    "min_ms": 0.4,
+    "max_ms": 2.0
+  },
+  "temperature_history": {
+    "median_ms": 7.26,
+    "min_ms": 7.01,
+    "max_ms": 9.39
+  },
+  "window_aggregates": {
+    "median_ms": 5.07,
+    "min_ms": 4.21,
+    "max_ms": 6.52
+  },
+  "incidents": {
+    "median_ms": 4.85,
+    "min_ms": 4.63,
+    "max_ms": 7.44
+  },
+  "recent_events": {
+    "skipped": "not present in this version"
+  },
+  "latency_summary": {
+    "median_ms": 22.04,
+    "min_ms": 21.22,
+    "max_ms": 28.67
+  },
+  "pipeline_counts": {
+    "median_ms": 0.07,
+    "min_ms": 0.06,
+    "max_ms": 1.81
+  }
+}

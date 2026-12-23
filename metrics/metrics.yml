@@ -1,0 +1,292 @@
+# Governed metric catalogue - Savanna Fresh CAT 2 semantic layer.
+# Every certified metric is reconciled to its underlying facts by tests/test_metrics.py.
+# Formula syntax is a SQL aggregate expression over the source model.
+# Do not edit generated KPI_DICTIONARY.md by hand - regenerate it from this file.
+
+metrics:
+  - id: M-01
+    name: Safe Stock-Hours %
+    description: Capacity-weighted share of monitored stock-hours kept within the room target range. North Star candidate.
+    owner: Operations Lead
+    type: ratio
+    status: implemented
+    certification: certified
+    formula: "100.0 * SUM(in_range_litre_minutes) / NULLIF(SUM(monitored_litre_minutes), 0)"
+    source_model: mart_room_health_daily
+    grain: room_day
+    dimensions: [date, branch_id, room_name]
+    filters: ["monitored_litre_minutes > 0"]
+    target: ">= 95%"
+    unit: "%"
+    version: 1
+
+  - id: M-02
+    name: Cold-Chain Compliance Rate
+    description: Share of monitored room-minutes inside the room target temperature range.
+    owner: Operations Lead
+    type: ratio
+    status: implemented
+    certification: certified
+    formula: "100.0 * SUM(in_range_minutes) / NULLIF(SUM(monitored_minutes), 0)"
+    source_model: mart_room_health_daily
+    grain: room_day
+    dimensions: [date, branch_id, room_name]
+    filters: ["monitored_minutes > 0"]
+    target: ">= 95%"
+    unit: "%"
+    version: 1
+
+  - id: M-03
+    name: Excursion Minutes
+    description: Total minutes outside the target range.
+    owner: Operations Lead
+    type: additive
+    status: implemented
+    certification: certified
+    formula: "SUM(excursion_minutes)"
+    source_model: mart_excursion_exposure
+    grain: room_day
+    dimensions: [date_key, storage_room_key]
+    filters: []
+    target: "minimise"
+    unit: "minutes"
+    version: 1
+
+  - id: M-04
+    name: Confirmed Breach Incidents
+    description: Count of incidents that reached CONFIRMED status.
+    owner: Operations Lead
+    type: additive
+    status: implemented
+    certification: certified
+    formula: "SUM(is_confirmed)"
+    source_model: fact_incident
+    grain: incident
+    dimensions: [date_key, storage_room_key, status]
+    filters: []
+    target: "investigate every incident"
+    unit: "count"
+    version: 1
+
+  - id: M-05
+    name: Alert Precision
+    description: Confirmed incidents as a share of alert attempts on the same day (approximate - see limitations).
+    owner: Operations Lead
+    type: ratio
+    status: implemented
+    certification: certified
+    formula: "100.0 * SUM(incidents_confirmed) / NULLIF(SUM(alert_attempts), 0)"
+    source_model: mart_alert_performance
+    grain: day
+    dimensions: [day]
+    filters: ["alert_attempts > 0"]
+    target: ">= 80%"
+    unit: "%"
+    version: 1
+
+  - id: M-06
+    name: Mean Time to Acknowledge (MTTA)
+    description: Average minutes between incident confirmation and the first operator acknowledgement.
+    owner: Operations Lead
+    type: average
+    status: implemented
+    certification: certified
+    formula: "AVG((julianday(acknowledged_at) - julianday(confirmed_at)) * 1440.0)"
+    source_model: fact_incident
+    grain: incident
+    dimensions: [date_key, storage_room_key]
+    filters: ["acknowledged_at IS NOT NULL", "confirmed_at IS NOT NULL"]
+    target: "minimise"
+    unit: "minutes"
+    version: 1
+
+  - id: M-07
+    name: Mean Time to Resolve
+    description: Average minutes between confirmation and resolution of an incident.
+    owner: Operations Lead
+    type: average
+    status: implemented
+    certification: certified
+    formula: "AVG((julianday(resolved_at) - julianday(confirmed_at)) * 1440.0)"
+    source_model: fact_incident
+    grain: incident
+    dimensions: [date_key]
+    filters: ["is_resolved = 1", "confirmed_at IS NOT NULL"]
+    target: "minimise"
+    unit: "minutes"
+    version: 1
+
+  - id: M-10
+    name: Average End-to-End Latency
+    description: Average measured event-to-dashboard latency in milliseconds. Includes dashboard-observation delay from periods when the dashboard was not running; percentile figures are in the operational System health page.
+    owner: Data Engineer
+    type: average
+    status: implemented
+    certification: certified
+    formula: "AVG(e2e_latency_ms)"
+    source_model: fact_latency
+    grain: event
+    dimensions: [date_key, mode]
+    filters: []
+    target: "p95 < 2 s during live operation"
+    unit: "ms"
+    version: 1
+
+  - id: M-11
+    name: Late Event Rate
+    description: Share of accepted events that arrived after their window closed.
+    owner: Data Engineer
+    type: ratio
+    status: implemented
+    certification: certified
+    formula: "100.0 * SUM(is_late) / NULLIF(COUNT(*), 0)"
+    source_model: stg_events
+    grain: event
+    dimensions: [event_date]
+    filters: []
+    target: "monitor"
+    unit: "%"
+    version: 1
+
+  - id: M-12
+    name: Duplicate Deliveries
+    description: Count of duplicate Kafka deliveries that were recorded and not stored twice.
+    owner: Data Engineer
+    type: additive
+    status: implemented
+    certification: certified
+    formula: "COUNT(*)"
+    source_model: brz_duplicate_events
+    grain: delivery
+    dimensions: []
+    filters: []
+    target: "monitor"
+    unit: "count"
+    version: 1
+
+  - id: M-13
+    name: Rejected Events
+    description: Count of events that failed validation and were quarantined with a reason.
+    owner: Data Engineer
+    type: additive
+    status: implemented
+    certification: certified
+    formula: "COUNT(*)"
+    source_model: brz_rejected_events
+    grain: event
+    dimensions: []
+    filters: []
+    target: "monitor"
+    unit: "count"
+    version: 1
+
+  - id: M-14
+    name: Gross Profit - Commercial
+    description: Revenue minus cost of goods sold - the Sales team definition.
+    owner: Finance Lead
+    type: additive
+    status: implemented
+    certification: certified
+    formula: "SUM(gross_profit_commercial)"
+    source_model: fact_commercial_sales
+    grain: sale
+    dimensions: [date_key, branch_key]
+    filters: []
+    target: "positive"
+    unit: "KES"
+    version: 1
+
+  - id: M-15
+    name: Gross Profit - Finance
+    description: Revenue minus COGS minus logistics minus spoilage - the Finance team definition. The difference from M-14 is exactly those two cost lines.
+    owner: Finance Lead
+    type: additive
+    status: implemented
+    certification: certified
+    formula: "SUM(gross_profit_finance)"
+    source_model: fact_commercial_sales
+    grain: sale
+    dimensions: [date_key, branch_key]
+    filters: []
+    target: "positive"
+    unit: "KES"
+    version: 1
+
+  - id: M-16
+    name: Spoilage Rate
+    description: Spoilage value as a percentage of revenue (SYNTHETIC commercial data).
+    owner: Finance Lead
+    type: ratio
+    status: implemented
+    certification: certified
+    formula: "100.0 * SUM(spoilage_value) / NULLIF(SUM(revenue), 0)"
+    source_model: fact_commercial_sales
+    grain: sale
+    dimensions: [date_key]
+    filters: ["revenue > 0"]
+    target: "< 5%"
+    unit: "%"
+    version: 1
+
+  - id: M-17
+    name: Excursion Degree-Minutes
+    description: Temperature severity outside the target range - degree-minutes. The KES conversion is an explicit ROI assumption, not part of this metric.
+    owner: Operations Lead
+    type: additive
+    status: implemented
+    certification: certified
+    formula: "SUM(excursion_degree_minutes)"
+    source_model: mart_excursion_exposure
+    grain: room_day
+    dimensions: [date_key, storage_room_key]
+    filters: []
+    target: "minimise"
+    unit: "degree-minutes"
+    version: 1
+
+  - id: M-19
+    name: Mean Detection Latency
+    description: Average minutes between breach start and confirmation.
+    owner: Operations Lead
+    type: average
+    status: implemented
+    certification: certified
+    formula: "AVG((julianday(confirmed_at) - julianday(started_at)) * 1440.0)"
+    source_model: fact_incident
+    grain: incident
+    dimensions: [date_key]
+    filters: ["is_confirmed = 1"]
+    target: "minimise"
+    unit: "minutes"
+    version: 1
+
+  # ---- Planned metrics: listed for the business framework, not yet computable ----
+  - id: M-08
+    name: Sensor Availability
+    description: Share of expected sensors reporting in each hour.
+    owner: Operations Lead
+    type: ratio
+    status: planned
+    certification: draft
+    deferral_reason: "Requires a supporting hourly sensor-health model; planned after CP-03."
+    version: 1
+
+  - id: M-09
+    name: Data Freshness
+    description: Wall-clock age of the most recent event.
+    owner: Data Engineer
+    type: gauge
+    status: planned
+    certification: draft
+    deferral_reason: "Meaningless for a historical demo dataset; freshness is enforced as warehouse parity in the DQ suite instead."
+    version: 1
+
+  - id: M-18
+    name: Dashboard Adoption (WAU)
+    description: Weekly active dashboard users.
+    owner: Change Lead
+    type: additive
+    status: planned
+    certification: draft
+    deferral_reason: "Requires session/user tracking; planned with the adoption work in P5."
+    version: 1

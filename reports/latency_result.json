@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-12-21T13:22:13.053483Z",
+  "finished_at": "2026-12-21T13:22:14.882223Z",
+  "definition": "e2e = dashboard_observed_at - event_time; pipeline = db_write_time - event_time",
+  "e2e_ms": {
+    "count": 180,
+    "min": 1402.004063129425,
+    "max": 1604.0146350860596,
+    "avg": 1460.68274974823,
+    "p50": 1447.5278556346893,
+    "p95": 1487.0166778564453
+  },
+  "pipeline_ms": {
+    "count": 180,
+    "min": 1021.63,
+    "max": 1264.669,
+    "avg": 1079.5193222222222,
+    "p50": 1060.8115,
+    "p95": 1146.665
+  },
+  "queue_ms": {
+    "count": 180,
+    "min": 1022.002100944519,
+    "max": 1265.0102376937866,
+    "avg": 1079.2527347803116,
+    "p50": 1060.9880089759827,
+    "p95": 1146.0509151220322
+  },
+  "observation_interval_seconds": 1.0,
+  "topic": "cold-chain-latency-test-20261221162212",
+  "consumer_group": "latency-demo-group-20261221162212",
+  "database": "data/latency_test.db"
+}

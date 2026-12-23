@@ -1,0 +1,208 @@
+{
+  "metadata": {
+    "generated_by": "scripts/roi_model.py",
+    "note": "Assumptions are labelled; synthetic figures are not Savanna Fresh actuals."
+  },
+  "baseline": {
+    "days_observed": 60,
+    "throughput_at_cost_annual_kes": 38443868.33333333,
+    "spoilage_loss_annual_kes": 166257.5,
+    "baseline_spoilage_rate": 0.004324681859755616,
+    "label": "SYNTHETIC reference data - not Savanna Fresh actuals"
+  },
+  "assumptions": {
+    "relative_spoilage_reduction": {
+      "value": 0.25,
+      "label": "ASSUMPTION",
+      "basis": "Share of the spoilage baseline avoided by earlier detection; range 10-50% tested."
+    },
+    "attribution_factor": {
+      "value": 0.5,
+      "label": "ASSUMPTION",
+      "basis": "Share of the reduction causally attributable to the alerting system (DiD design, P5)."
+    },
+    "build_cost_kes": {
+      "value": 135000,
+      "label": "ASSUMPTION",
+      "basis": "45 person-days x KES 3,000/day (rates and effort are estimates)."
+    },
+    "annual_run_cost_kes": {
+      "value": 40000,
+      "label": "ASSUMPTION",
+      "basis": "Hosting, SMS fees and maintenance for one year."
+    },
+    "discount_rate": {
+      "value": 0.12,
+      "label": "ASSUMPTION",
+      "basis": "Cost of capital / opportunity cost."
+    },
+    "horizon_years": {
+      "value": 5,
+      "label": "ASSUMPTION",
+      "basis": "Standard 5-year BI horizon."
+    },
+    "annual_labour_saved_kes": {
+      "value": 91250,
+      "label": "ASSUMPTION",
+      "basis": "One hour per day of manual cold-room patrols x 365 days x KES 250/hour. Shown only as a separate scenario, never in the base case."
+    }
+  },
+  "effective_spoilage_reduction_fraction": 0.001081170464938904,
+  "base_case": {
+    "annual_benefit_kes": 20782.1875,
+    "annual_operating_net_kes": -19217.8125,
+    "year1_net_kes": -154217.8125,
+    "roi_year1_pct": -88.12446428571428,
+    "roi_horizon_pct": -68.98180970149254,
+    "annuity_factor": 3.6047762023450076,
+    "npv_kes": -204275.9131611284,
+    "payback_months": null,
+    "break_even_p_year1_pp": 0.9104182673951343,
+    "break_even_p_npv_pp": 0.4029267457712476
+  },
+  "with_labour_saving_scenario": {
+    "annual_benefit_kes": 112032.1875,
+    "annual_operating_net_kes": 72032.1875,
+    "year1_net_kes": -62967.8125,
+    "roi_year1_pct": -35.98160714285714,
+    "roi_horizon_pct": 67.21222014925374,
+    "annuity_factor": 3.6047762023450076,
+    "npv_kes": 124659.91530285354,
+    "payback_months": 22.48994590092103,
+    "break_even_p_year1_pp": 0.9104182673951343,
+    "break_even_p_npv_pp": 0.4029267457712476
+  },
+  "sensitivity": [
+    {
+      "variant": "relative spoilage reduction 10%",
+      "npv_kes": -249224.99412073154,
+      "payback_months": null,
+      "roi_year1_pct": -95.24978571428572
+    },
+    {
+      "variant": "relative spoilage reduction 50%",
+      "npv_kes": -129360.77822845653,
+      "payback_months": 1035.557331202557,
+      "roi_year1_pct": -76.24892857142858
+    },
+    {
+      "variant": "attribution 0.3",
+      "npv_kes": -234241.96713419718,
+      "payback_months": null,
+      "roi_year1_pct": -92.87467857142857
+    },
+    {
+      "variant": "attribution 0.8",
+      "npv_kes": -159326.83220152528,
+      "payback_months": null,
+      "roi_year1_pct": -80.99914285714286
+    },
+    {
+      "variant": "throughput -25%",
+      "npv_kes": -223004.6968942964,
+      "payback_months": null,
+      "roi_year1_pct": -91.09334821428573
+    },
+    {
+      "variant": "throughput +25%",
+      "npv_kes": -185547.12942796043,
+      "payback_months": null,
+      "roi_year1_pct": -85.15558035714285
+    },
+    {
+      "variant": "build cost -30%",
+      "npv_kes": -163775.9131611284,
+      "payback_months": null,
+      "roi_year1_pct": -84.54855947955392
+    },
+    {
+      "variant": "build cost +30%",
+      "npv_kes": -244775.9131611284,
+      "payback_months": null,
+      "roi_year1_pct": -90.35629350348027
+    },
+    {
+      "variant": "run cost -30%",
+      "npv_kes": -161018.59873298832,
+      "payback_months": null,
+      "roi_year1_pct": -87.25019171779141
+    },
+    {
+      "variant": "run cost +30%",
+      "npv_kes": -247533.22758926853,
+      "payback_months": null,
+      "roi_year1_pct": -88.8865307486631
+    },
+    {
+      "variant": "discount rate 8%",
+      "npv_kes": -211731.15285943475,
+      "payback_months": null,
+      "roi_year1_pct": -88.12446428571428
+    },
+    {
+      "variant": "discount rate 20%",
+      "npv_kes": -192473.02336516202,
+      "payback_months": null,
+      "roi_year1_pct": -88.12446428571428
+    }
+  ],
+  "monte_carlo": {
+    "draws": 10000,
+    "seed": 42,
+    "npv_kes": {
+      "p10": -238463.27413530683,
+      "p50": -191688.05236774276,
+      "p90": -134281.88373979958
+    },
+    "payback_months": {
+      "p10": 113.95808313452291,
+      "p50": 345.1676562232165,
+      "p90": 2309.3740356209155
+    },
+    "probability_positive_npv": 0.0,
+    "probability_positive_operating_net": 0.0895
+  },
+  "break_even": {
+    "baseline_spoilage_rate_for_npv_zero": 0.016117069830849904,
+    "interpretation": "The spoilage baseline at which NPV = 0 with the current assumptions."
+  },
+  "course_example": {
+    "label": "ILLUSTRATIVE - Week 12 course worked example, not Savanna Fresh results",
+    "base": {
+      "annual_benefit_kes": 960000.0,
+      "annual_operating_net_kes": 780000.0,
+      "year1_net_kes": 360000.0,
+      "roi_year1_pct": 60.0,
+      "roi_horizon_pct": 263.6363636363636,
+      "annuity_factor": 3.7907867694084505,
+      "npv_kes": 2536813.680138591,
+      "payback_months": 6.461538461538462,
+      "break_even_p_year1_pp": 2.5,
+      "break_even_p_npv_pp": 1.2116455913908042
+    },
+    "at_2pp": {
+      "annual_benefit_kes": 480000.0,
+      "annual_operating_net_kes": 300000.0,
+      "year1_net_kes": -120000.0,
+      "roi_year1_pct": -20.0,
+      "roi_horizon_pct": 81.81818181818183,
+      "annuity_factor": 3.7907867694084505,
+      "npv_kes": 717236.030822535,
+      "payback_months": 16.799999999999997,
+      "break_even_p_year1_pp": 2.5,
+      "break_even_p_npv_pp": 1.2116455913908042
+    },
+    "at_6pp": {
+      "annual_benefit_kes": 1440000.0,
+      "annual_operating_net_kes": 1260000.0,
+      "year1_net_kes": 840000.0,
+      "roi_year1_pct": 140.0,
+      "roi_horizon_pct": 445.45454545454544,
+      "annuity_factor": 3.7907867694084505,
+      "npv_kes": 4356391.329454647,
+      "payback_months": 4.0,
+      "break_even_p_year1_pp": 2.5,
+      "break_even_p_npv_pp": 1.2116455913908042
+    }
+  }
+}
